@@ -1,0 +1,28 @@
+services:
+  restagent-web-preview:
+    build:
+      context: .
+      dockerfile: web_portal/Dockerfile
+    image: restagent-web:v1.0-web-preview
+    container_name: restagent-web-preview
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18890:8788"
+    environment:
+      RESTAGENT_WEB_DATA: /data
+      RESTAGENT_WEB_ORIGINS: "https://restagent-web-preview.pages.dev"
+      RESTAGENT_MAX_WORKERS: "2"
+      RESTAGENT_WORKER_IDLE: "1800"
+      RESTAGENT_PROVIDER_HOSTS: "api.deepseek.com,api.openai.com,opencode.ai,openrouter.ai,api.siliconflow.cn,dashscope.aliyuncs.com,llm.tantantan.tech"
+    volumes:
+      - restagent_data:/data
+    mem_limit: 512m
+    memswap_limit: 768m
+    cpus: 0.75
+    pids_limit: 96
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  restagent_data:

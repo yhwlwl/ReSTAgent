@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+web-dist/
+web-data/
+config.json
+user/

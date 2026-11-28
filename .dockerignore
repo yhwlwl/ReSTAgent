@@ -1,0 +1,6 @@
+.git
+vendor
+**/__pycache__
+web-dist
+web-data
+tests
