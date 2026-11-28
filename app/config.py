@@ -91,9 +91,11 @@ def _deep_merge(base: dict, patch: dict) -> dict:
 
 
 _SAVE_LOCK = threading.Lock()
+# Desktop uses the identity function; the Web worker may supply runtime defaults.
+_runtime_overlay = lambda cfg: cfg
 
 
-def load() -> dict:
+def _load_user() -> dict:
     data: dict = {}
     if CONFIG_PATH.exists():
         try:
@@ -111,6 +113,10 @@ def load() -> dict:
     return _deep_merge(DEFAULTS, data)
 
 
+def load() -> dict:
+    return _runtime_overlay(_load_user())
+
+
 def save(patch: dict) -> dict:
     """读-改-写全程加锁，并写临时文件后原子替换。
 
@@ -118,12 +124,12 @@ def save(patch: dict) -> dict:
     截断的 config.json，下次 load() 退化成默认值、API Key 凭空消失。
     """
     with _SAVE_LOCK:
-        cfg = _deep_merge(load(), patch or {})
+        cfg = _deep_merge(_load_user(), patch or {})
         CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
         tmp = CONFIG_PATH.with_name(CONFIG_PATH.name + ".tmp")
         tmp.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
         os.replace(tmp, CONFIG_PATH)
-        return cfg
+        return _runtime_overlay(cfg)
 
 
 def masked(cfg: dict) -> dict:

@@ -1,0 +1,419 @@
+/* Web-only responsive adapter. Original v1.0 styles, colors and components
+   remain the source of truth; desktop app/code is not modified. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* The cover has its own token names; put its controls in one independent
+   header instead of positioning the logo over the animated wordmark. */
+.cover-body {
+  --r-full: 999px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.cover-body .cover {
+  flex: 1 0 auto;
+  min-height: calc(100vh - 45px);
+  min-height: calc(100svh - 45px);
+  padding-bottom: 0;
+}
+.cover-body .cover-grid {
+  min-height: calc(100vh - 45px);
+  min-height: calc(100svh - 45px);
+}
+.web-cover-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: max(18px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+.web-cover-header .cover-logo {
+  position: static;
+  flex: none;
+  height: 24px;
+  width: auto;
+  pointer-events: auto;
+}
+.web-cover-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  pointer-events: auto;
+}
+.web-cover-header .cover-theme,
+.web-cover-header .cover-tools,
+.web-cover-account {
+  position: static;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  color: var(--ink-2);
+  background: transparent;
+  text-decoration: none;
+  font: 12px/1 var(--font-sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .2s var(--e-soft), border-color .2s var(--e-soft);
+}
+.web-cover-account:hover { color:var(--signal); border-color:var(--signal-dim) }
+.web-cover-account [data-web-user] {
+  max-width: 90px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cover-body .site-foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding: 13px max(24px,env(safe-area-inset-right)) max(13px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink-3);
+  font: 11px/1.55 var(--font-sans);
+  text-align: center;
+}
+.cover-body .foot-credit { color:var(--ink-2) }
+.cover-body .foot-sep { opacity:.58 }
+.cover-body .foot-copy { overflow-wrap:anywhere }
+
+/* A few v1.0 layout-only declarations were formerly in the unused style.css.
+   Restore those exact components without loading the obsolete general sheet. */
+.web-app-body .brand { flex: 0 1 auto; margin-right: auto; }
+.web-app-body .brand > div:last-child { min-width: 0; }
+.web-app-body .topbar > #apiState { flex: 0 1 auto; }
+.web-app-body .topbar-right { flex: 0 0 auto; }
+.web-app-body .running-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px }
+.web-app-body .running-head > div:first-child { flex: 1; min-width: 0 }
+.web-app-body .running-right { display:flex; align-items:center; gap:10px; flex:none }
+.web-app-body .progress { overflow:hidden }
+.web-app-body .progress-fill { height:100%; width:0 }
+.web-app-body .run-usage { margin-bottom:10px }
+.web-app-body .logbox { height:260px; overflow:auto; padding:12px 14px; border:1px solid var(--line); border-radius:var(--r-md) }
+.web-app-body .logbox > div { white-space:pre-wrap; overflow-wrap:anywhere }
+.web-app-body .logbox .t { color:var(--ink-3); margin-right:8px }
+.web-app-body .logbox .error { color:var(--sev-must) }
+.web-app-body .logbox .warn { color:var(--sev-should) }
+.web-app-body .usage { font-size:var(--t-sm); color:var(--ink-3) }
+.web-app-body .tab { max-width:230px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.web-app-body .third-split { display:grid; grid-template-columns:minmax(280px,360px) minmax(0,1fr); gap:16px; align-items:start }
+.web-app-body .third-list { min-width:0; display:flex; flex-direction:column; gap:8px; max-height:calc(100vh - 250px); overflow:auto; padding-right:4px }
+.web-app-body .third-group { margin:10px 0 2px; color:var(--ink-3); font-size:var(--t-sm); font-weight:600 }
+.web-app-body .tcard { padding:10px 12px; border:1px solid var(--line); border-radius:var(--r-sm); background:var(--bg-1); cursor:pointer }
+.web-app-body .tcard.is-active { border-color:var(--signal); box-shadow:0 0 0 2px var(--signal-glow) }
+.web-app-body .tcard-top { display:flex; align-items:center; gap:8px; flex-wrap:wrap; color:var(--ink-3); font-size:var(--t-xs) }
+.web-app-body .tcard-badge { font-weight:600; padding:2px 7px; border:1px solid var(--line); border-radius:var(--r-full) }
+.web-app-body .tcard-badge.major { background:var(--danger-soft); color:var(--sev-must); border-color:var(--danger-line) }
+.web-app-body .tcard-badge.minor { background:var(--warn-soft); color:var(--sev-should); border-color:var(--warn-line) }
+.web-app-body .tcard-badge.info { background:var(--bg-3); color:var(--ink-3) }
+.web-app-body .tcard-page { margin-left:auto }
+.web-app-body .tcard-msg { margin-top:5px; font-size:var(--t-md); line-height:1.55; color:var(--ink-2); overflow-wrap:anywhere }
+.web-app-body .tcard-std { margin-top:4px; font-size:var(--t-sm); color:var(--ink-3) }
+.web-app-body .third-view { min-width:0; display:flex; flex-direction:column; gap:10px }
+.web-app-body .third-nav { display:flex; flex-wrap:wrap; gap:6px }
+.web-app-body .pnav { min-width:30px; height:28px; padding:0 8px; border:1px solid var(--line); border-radius:var(--r-sm); background:var(--bg-1); color:var(--ink-2); cursor:pointer }
+.web-app-body .pnav.is-active { background:var(--signal); color:var(--signal-ink); border-color:var(--signal) }
+.web-app-body .pnav.has-issue { border-color:var(--warn-line) }
+.web-app-body .third-page-wrap { min-width:0; max-width:100%; padding:14px; border:1px solid var(--line); border-radius:var(--r-md); background:var(--bg-3); overflow:auto; max-height:calc(100vh - 300px) }
+.web-app-body .page-inner { position:relative; display:block; margin-inline:auto; line-height:0; box-shadow:var(--shadow) }
+.web-app-body .page-inner img { display:block; max-width:none; height:auto }
+.web-app-body .pbox { position:absolute; border:2px solid var(--sev-must); border-radius:2px; background:rgba(255,107,94,.10); pointer-events:none }
+.web-app-body .pbox.minor { border-color:var(--sev-should); background:rgba(245,177,76,.10) }
+.web-app-body .pbox.info { border-color:var(--signal); background:var(--signal-glow) }
+.web-app-body .pbox.is-active { box-shadow:0 0 0 3px var(--signal-glow); z-index:2 }
+.web-app-body .third-empty { padding:30px 14px; text-align:center; color:var(--ink-3); font-size:var(--t-md) }
+.web-side-close { display:none }
+.web-camp-actions { display:flex; align-items:center; gap:8px; margin-left:auto; flex:none }
+.web-camp-actions .btn { margin-left:0 }
+
+/* Tablet and phone: only responsive layout changes. */
+@media (max-width:1100px) {
+  .web-app-body .third-split { grid-template-columns:minmax(0,1fr) }
+  .web-app-body .third-list { max-height:300px }
+}
+@media (max-width:900px) {
+  .cover-body .web-cover-header {
+    position: relative;
+    padding: max(12px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 10px max(20px,env(safe-area-inset-left));
+  }
+  .cover-body .cover { min-height:0 }
+  .cover-body .cover-grid {
+    min-height:0;
+    grid-template-rows:auto auto;
+    align-content:start;
+  }
+  .cover-body .zone-brand { padding:clamp(28px,5vw,54px) clamp(20px,6vw,56px) clamp(26px,4vw,38px) }
+  .cover-body .zone-choices { padding:clamp(24px,4vw,36px) clamp(20px,6vw,56px) 46px }
+  .cover-body .reg-tl,.cover-body .reg-tr { top:8px }
+  .cover-body .reg-bl,.cover-body .reg-br { bottom:12px }
+  .cover-body .reg-tl,.cover-body .reg-bl { left:10px }
+  .cover-body .reg-tr,.cover-body .reg-br { right:10px }
+
+  body.web-app-body, body.camp-body {
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+    min-height:100svh;
+    padding:0;
+  }
+  .web-app-body main,.camp-body main { flex:1 0 auto; min-width:0; width:100% }
+  .web-app-body .site-foot,.camp-body .site-foot {
+    position:static; flex:0 0 auto; height:auto; z-index:auto;
+    gap:4px 8px;
+    padding:13px max(12px,env(safe-area-inset-right)) max(13px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+    text-align:center;
+    line-height:1.5;
+  }
+  .web-app-body .foot-copy,.camp-body .foot-copy { white-space:normal; overflow-wrap:anywhere }
+  .web-app-body .foot-sep,.camp-body .foot-sep { display:none }
+
+  .web-app-body .topbar {
+    display:grid;
+    grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+    align-items:center;
+    gap:6px 10px;
+    height:auto;
+    padding: max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left));
+  }
+  .web-app-body .brand {
+    grid-column:1; grid-row:1; margin:0; min-width:0; gap:6px;
+  }
+  .web-app-body .topbar .brand .topbar-logo { height:20px; max-width:54px; object-fit:contain }
+  .web-app-body .brand .logo { width:24px; height:24px; flex:none }
+  .web-app-body .brand h1 { font-size:var(--t-md); line-height:1.25; white-space:normal; overflow-wrap:anywhere; letter-spacing:0 }
+  .web-app-body .brand .ver { display:inline; margin-left:3px; white-space:nowrap; font-size:var(--t-xs) }
+  .web-app-body .topbar > #apiState {
+    grid-column:2; grid-row:1; justify-self:end; max-width:100%; min-width:0;
+    padding:5px 7px; text-align:center; line-height:1.35;
+    white-space:normal; overflow-wrap:anywhere;
+  }
+  .web-app-body .topbar-right {
+    grid-column:1/-1; grid-row:2; width:100%;
+    display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:3px;
+    min-width:0;
+    border-top:1px solid var(--line); padding-top:4px;
+  }
+  .web-app-body .topbar-right .btn {
+    width:100%; min-width:0; height:40px; padding:0 2px; line-height:1.2;
+    font-size:var(--t-sm); border-color:transparent;
+  }
+  .web-app-body .topbar-right .recent { position:static; min-width:0 }
+  .web-app-body .recent-pop {
+    top:calc(100% + 4px); left:12px; right:12px; width:auto;
+    max-height:55vh; max-height:55dvh; padding:7px;
+  }
+  .web-app-body .recent-item { flex-wrap:wrap; gap:4px }
+  .web-app-body .recent-name,.web-app-body .hist-name { min-width:0; max-width:100% }
+  .web-app-body .main-col { padding:20px 14px 24px; width:100%; min-width:0 }
+  .web-app-body .setup-grid { grid-template-columns:minmax(0,1fr); gap:24px }
+  .web-app-body .step { gap:8px; flex-wrap:wrap; margin-bottom:12px }
+  .web-app-body .step-no { font-size:34px }
+  .web-app-body .step-sub { margin-left:auto; font-size:var(--t-xs); line-height:1.4 }
+  .web-app-body .drop { min-height:158px; padding:16px 12px }
+  .web-app-body .drop-main,.web-app-body .drop-sub { overflow-wrap:anywhere }
+  .web-app-body .demo-row .btn { min-height:40px }
+  .web-app-body .segmented { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:3px }
+  .web-app-body .segmented .stage { padding:10px 2px; min-height:42px; white-space:nowrap }
+  .web-app-body .stage-detail { min-height:0; margin-top:9px }
+  .web-app-body .levels { grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; margin-top:16px }
+  .web-app-body .levels .level { min-height:42px; padding:9px 3px }
+  .web-app-body .mechanic { align-items:flex-start; margin-top:14px }
+  .web-app-body .check input[type="checkbox"],.camp-body input[type="checkbox"] { flex:none; width:18px; height:18px; margin:2px 0 0 }
+  .web-app-body .estimate-card { grid-template-columns:auto minmax(0,1fr); align-items:center; padding:12px; gap:8px 12px }
+  .web-app-body .estimate-card dd { text-align:right; min-width:0; overflow-wrap:anywhere }
+  .web-app-body .startbar { margin-top:22px; padding-top:16px; gap:8px }
+  .web-app-body .btn-start { width:100%; height:48px }
+  .web-app-body .file-list,.web-app-body .file-list .fi,.web-app-body .fname { min-width:0 }
+  .web-app-body .fname { flex:1 }
+  .web-app-body .fmeta,.web-app-body .fx { flex:none }
+  .web-app-body .fx { min-height:36px; min-width:32px }
+  .web-app-body .third-box { padding:12px }
+  .web-app-body .third-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+  .web-app-body .third-file { min-width:0; min-height:110px; padding:10px 8px; cursor:pointer }
+  .web-app-body .third-name,.web-app-body .third-sub { overflow-wrap:anywhere }
+
+  .web-app-body .panel.running { padding:16px 13px }
+  .web-app-body .running-right { gap:6px }
+  .web-app-body .run-pct { font-size:30px }
+  .web-app-body .running-right .btn { min-height:40px; padding:0 9px }
+  .web-app-body .run-files .chip { max-width:100%; overflow-wrap:anywhere }
+  .web-app-body .logbox { height:clamp(170px,35dvh,300px); padding:10px; min-width:0 }
+  .web-app-body .ai-panel {
+    position:static; flex:none; width:auto; max-width:none;
+    height:clamp(170px,35dvh,300px); margin:0 14px 16px;
+  }
+  .web-app-body .ai-out { min-height:0; overflow-wrap:anywhere }
+  .web-app-body .ai-head .btn { min-height:36px }
+  .web-app-body:has(#aiPanel:not(.is-hidden)) main { flex:0 0 auto }
+
+  .web-app-body .resultbar { gap:10px; margin-bottom:12px }
+  .web-app-body .resultbar-left,.web-app-body .resultbar-right { width:100%; min-width:0; display:flex; flex-wrap:wrap; gap:7px; margin:0 }
+  .web-app-body .resultbar-left .btn,.web-app-body .resultbar-right .btn { min-height:40px }
+  .web-app-body .resultbar-left .tabs { flex:1 0 100%; max-width:100%; min-width:0 }
+  .web-app-body .tabs .tab { max-width:100%; min-height:36px }
+  .web-app-body .resultbar-right .counts,.web-app-body .resultbar-right .usage { min-width:0; white-space:normal; line-height:1.5; overflow-wrap:anywhere }
+  .web-app-body .resultbar-right .usage { flex:1 0 100% }
+  .web-app-body .resultbar-right .btn { flex:1 1 auto }
+  .web-app-body .banner { min-width:0; overflow-wrap:anywhere }
+  .web-app-body .banner .btn { min-height:40px }
+  .web-app-body .workbench { grid-template-columns:minmax(0,1fr); gap:12px; min-width:0 }
+  .web-app-body .document {
+    max-height:42vh; max-height:42dvh; min-height:140px;
+    padding:17px 16px; font-size:var(--t-doc); overflow-wrap:anywhere;
+    min-width:0; scroll-margin-top:calc(var(--web-header-height,96px) + 8px);
+  }
+  .web-app-body .detail { min-width:0; padding:14px; overflow-wrap:anywhere; scroll-margin-top:calc(var(--web-header-height,96px) + 10px) }
+  .web-app-body .d-head,.web-app-body .fcard-top { flex-wrap:wrap }
+  .web-app-body .d-context,.web-app-body .d-quote { padding:13px; overflow-wrap:anywhere }
+  .web-app-body .d-row { grid-template-columns:minmax(0,1fr); gap:5px }
+  .web-app-body .d-text,.web-app-body .diff { min-width:0; overflow-wrap:anywhere }
+  .web-app-body .d-actions,.web-app-body .acts { flex-wrap:wrap; gap:6px }
+  .web-app-body .d-actions .btn,.web-app-body .acts .btn { min-height:42px; flex:1 1 auto; padding:0 8px }
+  .web-app-body .rail { flex-wrap:wrap; gap:8px; padding:12px }
+  .web-app-body .rail-dots { flex:1 0 100%; gap:6px }
+  .web-app-body .rail-dot { width:18px; height:18px }
+  .web-app-body .rail-count { margin-left:auto }
+  .web-app-body .side {
+    top:var(--web-header-height,100px); bottom:0;
+    width:min(420px,100%); max-width:100%;
+    padding:12px 14px max(16px,env(safe-area-inset-bottom)); z-index:55;
+    box-shadow:0 8px 20px rgba(0,0,0,.15); overscroll-behavior:contain;
+  }
+  .web-app-body .side:not(.is-open) { visibility:hidden }
+  .web-side-close { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; color:var(--ink-2); font-weight:600 }
+  .web-side-close .btn { min-height:38px }
+  .web-app-body .filters>* { min-width:0 }
+  .web-app-body .bulk { flex-wrap:wrap }
+  .web-app-body .bulk .btn { min-height:36px; flex:1 1 auto }
+  .web-app-body .third-toolbar,.web-app-body .third-toolbar-right { min-width:0; width:100%; justify-content:flex-start; gap:9px }
+  .web-app-body .third-toolbar-right .btn { min-height:40px }
+  .web-app-body .third-zoom .btn { min-width:36px; padding:0 8px }
+  .web-app-body .third-split { min-width:0; gap:12px }
+  .web-app-body .third-list { max-height:32vh; max-height:32dvh; overflow-y:auto; overscroll-behavior:contain }
+  .web-app-body .third-view { scroll-margin-top:calc(var(--web-header-height,100px) + 8px) }
+  .web-app-body .third-nav { flex-wrap:nowrap; overflow:auto; padding:2px 0 4px }
+  .web-app-body .pnav { flex:none; min-width:38px; height:38px }
+  .web-app-body .third-page-wrap { padding:8px; max-height:65vh; max-height:65dvh; overscroll-behavior:contain }
+
+  /* Drawers use the real mobile viewport (including the software keyboard). */
+  .web-app-body .drawer {
+    width:min(440px,100%); max-width:100%; height:100vh; height:100dvh;
+    padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom);
+  }
+  .web-app-body .drawer-head { padding:12px 14px; flex:none }
+  .web-app-body .drawer-head .btn { min-height:40px }
+  .web-app-body .drawer-body { min-height:0; padding:14px; overscroll-behavior:contain }
+  .web-app-body .drawer-body .models { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .web-app-body .drawer-body .models label,.web-app-body .drawer-body .model { min-width:0 }
+  .web-app-body .drawer-actions { flex-wrap:wrap; gap:7px }
+  .web-app-body .drawer-actions .btn { min-height:40px }
+  .web-app-body .lay-row { grid-template-columns:minmax(0,1fr) minmax(64px,82px) 30px; gap:6px }
+  .web-app-body .lay-row>* { min-width:0 }
+  .web-app-body .input,.web-app-body .select,.camp-body .input { font-size:16px; min-height:40px }
+  .web-app-body .toast { max-width:calc(100% - 28px); bottom:max(18px,env(safe-area-inset-bottom)); overflow-wrap:anywhere }
+
+  .camp-body .camp-topbar {
+    display:grid; grid-template-columns:auto auto minmax(0,1fr);
+    height:auto; gap:7px 9px;
+    padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left));
+  }
+  .camp-body .camp-back { width:36px; height:36px; flex:none }
+  .camp-body .camp-topbar .topbar-logo { height:20px; margin:0 }
+  .camp-body .camp-brand { min-width:0 }
+  .camp-body .camp-brand h1 { font-size:var(--t-lg); line-height:1.35 }
+  .camp-body .camp-brand p { font-size:var(--t-xs); overflow-wrap:anywhere; line-height:1.4 }
+  .camp-body .web-camp-actions { grid-column:1/-1; display:flex; justify-content:flex-end; gap:8px; margin:0; padding-top:4px; border-top:1px solid var(--line) }
+  .camp-body .web-camp-actions .btn { min-height:38px; min-width:66px; margin:0 }
+  .camp-body .camp-main { padding:20px 14px 24px }
+  .camp-body .camp-drop { min-height:158px; padding:16px 12px }
+  .camp-body .camp-filename { overflow-wrap:anywhere }
+  .camp-body .camp-options { grid-template-columns:minmax(0,1fr); gap:13px; margin-top:16px }
+  .camp-body .camp-start { flex-direction:column; align-items:stretch; gap:6px; margin-top:22px; padding-top:16px; text-align:center }
+  .camp-body .camp-start .btn { width:100%; min-height:48px }
+  .camp-body .camp-run-head { gap:8px }
+  .camp-body .camp-run-head > div { min-width:0 }
+  .camp-body .camp-pct { font-size:32px }
+  .camp-body .camp-log { padding:12px; overflow-wrap:anywhere }
+  .camp-body .camp-verdict { padding:15px }
+  .camp-body .camp-actions { gap:7px; margin:12px 0 }
+  .camp-body .camp-actions .btn { min-height:40px; flex:1 1 auto }
+  .camp-body .camp-counts { flex:1 0 100%; order:-1; line-height:1.5; white-space:normal }
+  .camp-body .camp-bulk { flex-wrap:wrap; gap:6px }
+  .camp-body .camp-bulk .btn { min-height:36px; flex:1 1 auto; padding:0 5px }
+  .camp-body .camp-split { grid-template-columns:minmax(0,1fr); gap:12px }
+  .camp-body .camp-list { min-width:0; max-height:38vh; max-height:38dvh; overflow-y:auto; overscroll-behavior:contain }
+  .camp-body .camp-card-top { flex-wrap:wrap }
+  .camp-body .camp-detail { min-width:0; min-height:180px; padding:14px; overflow-wrap:anywhere; scroll-margin-top:calc(var(--web-header-height,100px) + 8px) }
+  .camp-body .camp-quote,.camp-body .camp-rewrite { padding:12px; overflow-wrap:anywhere }
+  .camp-body .camp-acts { flex-wrap:wrap; gap:6px }
+  .camp-body .camp-acts .btn { min-height:40px }
+}
+@media (max-width:600px) {
+  .cover-body .web-cover-header {
+    gap:8px;
+    padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));
+  }
+  .web-cover-header .cover-logo { height:23px; max-width:65px; object-fit:contain }
+  .web-cover-actions { gap:5px }
+  .web-cover-header .cover-theme,.web-cover-header .cover-tools,.web-cover-account { height:36px; padding:0 9px; gap:4px; font-size:12px }
+  .web-cover-account [data-web-user] { max-width:54px }
+  .cover-body .zone-brand { padding:27px 24px 27px }
+  .cover-body .zone-choices { padding:23px 24px 34px }
+  .cover-body .wordmark { font-size:clamp(37px,11.8vw,58px); line-height:1.05 }
+  .cover-body .eyebrow { margin-bottom:18px; gap:8px; flex-wrap:wrap }
+  .cover-body .brand-rule { margin:21px 0 18px }
+  .cover-body .statement { font-size:clamp(16px,4.6vw,20px); line-height:1.8; margin-bottom:12px }
+  .cover-body .statement-sub { font-size:12px; letter-spacing:0; line-height:1.6 }
+  .cover-body .statement-sub .dot { margin:0 5px }
+  .cover-body .choices-eyebrow { margin-bottom:13px }
+  .cover-body .row { grid-template-columns:auto minmax(0,1fr) auto; column-gap:12px; padding:21px 0 }
+  .cover-body .row-title { font-size:19px; line-height:1.4 }
+  .cover-body .row-desc { margin-top:6px; font-size:13px; line-height:1.7 }
+  .cover-body .row-meta { margin-top:9px; font-size:10px; letter-spacing:.08em; line-height:1.5; overflow-wrap:anywhere }
+  .cover-body .row-go { width:34px; height:34px }
+  .cover-body .choices-note { margin-top:18px; line-height:1.65 }
+  .cover-body .site-foot { gap:4px 9px; padding:12px 14px max(14px,env(safe-area-inset-bottom)); font-size:10px }
+  .cover-body .foot-copy { order:2; flex:0 0 100% }
+  .cover-body .foot-sep { display:none }
+  .web-app-body .brand .ver { display:block; margin-left:0 }
+}
+@media (max-width:360px) {
+  .cover-body .zone-brand,.cover-body .zone-choices { padding-inline:18px }
+  .web-cover-header .cover-logo { height:20px; max-width:51px }
+  .web-cover-header .cover-theme,.web-cover-header .cover-tools,.web-cover-account { padding:0 7px }
+  .web-cover-account [data-web-user] { display:none }
+  .web-cover-account .web-account-sep { display:none }
+  .cover-body .row-title { font-size:17px }
+  .cover-body .row { column-gap:9px }
+  .cover-body .row-go { width:30px;height:30px }
+  .web-app-body .brand .logo { display:none }
+  .web-app-body .topbar { gap:5px 6px }
+  .web-app-body .topbar-right .btn { font-size:11px }
+  .web-app-body .step-sub { flex:1 0 100%; margin-left:0 }
+  .web-app-body .third-grid { grid-template-columns:minmax(0,1fr) }
+  .web-app-body .third-file { min-height:85px }
+}
+@media (max-height:440px) and (orientation:landscape) {
+  .web-app-body .topbar,.camp-body .camp-topbar { position:relative }
+  .web-app-body .side { top:0; z-index:58 }
+}
+@media (max-width:900px) {
+  .web-app-body .third-list { scroll-margin-top:calc(var(--web-header-height,100px) + 8px) }
+}

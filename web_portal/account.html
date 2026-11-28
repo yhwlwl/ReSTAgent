@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>账号管理 · ReSTAgent</title>
+<link rel="icon" href="/static/icon.png"><link rel="stylesheet" href="/static/portal.css">
+<script src="/static/api-base.js"></script><script src="/static/portal.js"></script></head>
+<body class="account-page"><header class="account-header"><a href="/">← 返回工作台</a><span>ReSTAgent · 账号管理</span><button data-web-logout class="secondary">退出登录</button></header>
+<main class="account-main">
+<section class="account-card"><div class="eyebrow">ACCOUNT</div><h2>个人账号</h2><p id="who" class="muted">读取中…</p>
+<form id="passwordForm"><label>原密码<input id="old" type="password" required autocomplete="current-password"></label>
+<label>新密码（至少 10 位）<input id="new" type="password" minlength="10" required autocomplete="new-password"></label><button>修改密码</button></form>
+</section>
+<section id="members" class="account-card" hidden><div class="eyebrow">ADMIN / MEMBERS</div><h2>成员账号</h2><p class="muted">账号由管理员创建，成员只能访问自己的审查数据。</p>
+<form id="createForm"><label>用户名<input id="newUser" required maxlength="40"></label><label>初始密码<input id="newPass" type="password" required minlength="10" autocomplete="new-password"></label><label>角色<select id="role"><option value="member">普通成员</option><option value="admin">管理员</option></select></label><button>创建账号</button></form>
+<div id="users"></div></section><div id="accountStatus" role="status" class="status"></div>
+</main><script src="/static/account.js"></script></body></html>

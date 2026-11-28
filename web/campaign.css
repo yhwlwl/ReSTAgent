@@ -30,6 +30,10 @@ body.camp-body{
 /* ---------- 主区 ---------- */
 .camp-main{max-width:1080px;margin:0 auto;padding:28px 24px 72px}
 .camp-view{animation:none}
+.camp-recent-row{display:flex;width:100%;flex-direction:column;align-items:flex-start;text-align:left;white-space:normal;overflow-wrap:anywhere;margin:10px 0;padding:14px;gap:4px}
+.camp-recent-row span{font-size:var(--t-xs);color:var(--ink-3)}
+.camp-topbar #btnCampRecent{margin-left:auto}
+.camp-topbar #btnTheme{margin-left:0}
 
 /* ---------- 上传 ---------- */
 .camp-drop{

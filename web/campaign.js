@@ -9,6 +9,10 @@
   const VERDICT_CLASS = { "通过": "pass", "修改后通过": "revise", "退回修改": "return" };
 
   const state = { file: null, jobId: null, job: null, poll: null, sel: null };
+  function authHeaders() {
+    try { const t = sessionStorage.getItem("ra_token") || new URLSearchParams(location.search).get("t"); return t ? {"X-Auth-Token": t} : {}; }
+    catch (_) { return {}; }
+  }
 
   /* ---------- 主题 ---------- */
   function initTheme() {
@@ -26,10 +30,41 @@
   }
 
   function showView(name) {
-    ["campSetup", "campRunning", "campResult"].forEach((id) => {
+    ["campSetup", "campRunning", "campResult", "campRecent"].forEach((id) => {
       $("#" + id).classList.toggle("is-hidden", id !== "camp" + name);
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  async function recent() {
+    stopPoll();
+    showView("Recent");
+    const list = $("#campRecentList");
+    list.textContent = "正在读取…";
+    try {
+      const res = await fetch("/api/campaign", {headers: authHeaders()});
+      if (!res.ok) throw new Error("读取失败");
+      const data = await res.json();
+      list.innerHTML = data.items.length ? data.items.map(j =>
+        '<button class="btn camp-recent-row" data-job="' + esc(j.id) + '"><b>' +
+        esc((j.file || {}).name) + '</b><span>' + esc(j.created) + ' · ' +
+        esc(j.status === "done" ? "已完成" : j.status === "running" ? "审查中 " + j.pct + "%" : "已中断／失败") +
+        '</span></button>').join("") : "暂无审查记录";
+    } catch (e) { list.textContent = "读取失败，请重试。"; }
+  }
+
+  async function resume(id) {
+    stopPoll();
+    try {
+      const res = await fetch("/api/campaign/" + encodeURIComponent(id), {headers: authHeaders()});
+      if (!res.ok) throw new Error("任务不可用");
+      const job = await res.json();
+      state.jobId = job.id;
+      state.job = job;
+      if (job.status === "done") await renderResult();
+      else if (job.status === "running") { showView("Running"); renderRunning(); poll(); }
+      else { alert(job.error || "任务未完成，请重新提交"); }
+    } catch (e) { alert("无法恢复任务：" + e.message); }
   }
 
   /* ---------- 选文件 ---------- */
@@ -269,6 +304,15 @@
       }
     });
     $("#btnCampStart").addEventListener("click", start);
+    $("#btnCampRecent").addEventListener("click", recent);
+    $("#campRecentList").addEventListener("click", e => {
+      const row = e.target.closest("[data-job]");
+      if (row) resume(row.dataset.job);
+    });
+    $("#btnCampBack").addEventListener("click", () => {
+      if (state.jobId) resume(state.jobId);
+      else showView("Setup");
+    });
 
     $("#campList").addEventListener("click", (e) => {
       const card = e.target.closest("[data-i]");

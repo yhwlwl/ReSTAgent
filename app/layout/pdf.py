@@ -48,7 +48,7 @@ import sys
 import zlib
 
 _ROOT = pathlib.Path(__file__).resolve().parents[2]
-if str(_ROOT / "vendor") not in sys.path:
+if sys.platform == "win32" and str(_ROOT / "vendor") not in sys.path:
     sys.path.insert(0, str(_ROOT / "vendor"))
 
 import pypdfium2 as pdfium

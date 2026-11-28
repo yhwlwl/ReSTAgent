@@ -19,10 +19,15 @@
     <h1>活动策划案初审</h1>
     <p>依据《2026活动部教案》第四讲至第九讲 · 成都七中科协活动部</p>
   </div>
+  <button id="btnCampRecent" class="btn btn-ghost btn-mini">最近</button>
   <button id="btnTheme" class="btn btn-ghost btn-mini">深色</button>
 </header>
 
 <main class="camp-main">
+  <section id="campRecent" class="camp-view is-hidden">
+    <div class="camp-run-head"><h2>最近审查</h2><button id="btnCampBack" class="btn btn-mini">返回</button></div>
+    <div id="campRecentList" aria-live="polite"></div>
+  </section>
 
   <!-- 上传 -->
   <section id="campSetup" class="camp-view">

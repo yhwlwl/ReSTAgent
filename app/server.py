@@ -311,6 +311,8 @@ class Handler(BaseHTTPRequestHandler):
                 if len(parts) > 3 and parts[3] in ("report", "download"):
                     return self._third_report(tjob)
                 return self._json(tjob.to_dict(full=True))
+            if path == "/api/campaign":
+                return self._json({"items": camp_mod.CAMP.recent()})
             if path.startswith("/api/campaign/"):
                 parts = path.strip("/").split("/")
                 cid = parts[2] if len(parts) > 2 else ""

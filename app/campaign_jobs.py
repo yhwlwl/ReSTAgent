@@ -5,6 +5,9 @@
 from __future__ import annotations
 
 import pathlib
+import json
+import os
+import re
 import threading
 import time
 import traceback
@@ -85,6 +88,42 @@ class CampManager:
     def __init__(self):
         self.jobs: dict[str, CampJob] = {}
         self.lock = threading.Lock()
+        self._restore()
+
+    def _persist(self, job):
+        with job.lock:
+            data = {k: getattr(job, k) for k in ("id", "created", "finished", "status", "pct", "log", "error", "result", "source", "name", "kind", "submission")}
+            tmp = job.dir / "state.json.tmp"
+            tmp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            os.replace(tmp, job.dir / "state.json")
+
+    def _restore(self):
+        for path in CAMP_DIR.glob("c*/state.json"):
+            try:
+                d = json.loads(path.read_text(encoding="utf-8"))
+                if not re.fullmatch(r"c[0-9a-f]{10}", path.parent.name) or d["id"] != path.parent.name:
+                    continue
+                pathlib.Path(d["source"]).resolve().relative_to(CAMP_DIR.resolve())
+                job = CampJob.__new__(CampJob)
+                for k in ("id", "created", "finished", "status", "pct", "log", "error", "result", "source", "name", "kind", "submission"):
+                    setattr(job, k, d[k])
+                job.dir = path.parent
+                job.lock = threading.Lock()
+                job.cancel = threading.Event()
+                job.cfg = {}
+                if job.status == "running":
+                    job.status = "error"
+                    job.error = "服务重启，任务中断，请重新提交。"
+                    job.finished = _now()
+                    self._persist(job)
+                self.jobs[job.id] = job
+            except (OSError, ValueError, KeyError, TypeError):
+                continue
+
+    def recent(self):
+        with self.lock:
+            jobs = list(self.jobs.values())
+        return [j.to_dict() for j in sorted(jobs, key=lambda j: j.created, reverse=True)]
 
     def create(self, blob: bytes, name: str, cfg: dict | None = None,
                kind: str = "", submission: str = "协内自用") -> CampJob:
@@ -101,6 +140,7 @@ class CampManager:
         job = CampJob(str(src), safe_name(name), cfg or config_mod.load(), kind, submission)
         with self.lock:
             self.jobs[job.id] = job
+        self._persist(job)
         threading.Thread(target=self._run, args=(job,), daemon=True).start()
         return job
 
@@ -133,6 +173,8 @@ class CampManager:
             job.error = str(e)
             job.finished = _now()
             job.add_log("初审失败：%s" % e, level="error", pct=100)
+        finally:
+            self._persist(job)
 
     # ---------- 导出 ----------
     def decide(self, job: CampJob, ids: list[str], status: str) -> int:
@@ -153,6 +195,7 @@ class CampManager:
                 elif f.get("id") in want:
                     f["status"] = status
                     n += 1
+        self._persist(job)
         return n
 
     def export_docx(self, job: CampJob) -> pathlib.Path:
@@ -168,8 +211,10 @@ class CampManager:
 
     def export_md(self, job: CampJob) -> pathlib.Path:
         p = job.dir / "初审意见.md"
-        if not p.exists():
+        if not job.result:
             raise ValueError("报告尚未生成")
+        with job.lock:
+            p.write_text(report_mod.to_markdown(job.result, title="策划案初审意见：%s" % job.name), encoding="utf-8")
         return p
 
 

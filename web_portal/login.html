@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>登录 · ReSTAgent</title>
+<link rel="icon" href="/static/icon.png">
+<link rel="stylesheet" href="/static/portal.css">
+<script src="/static/api-base.js"></script><script src="/static/portal.js"></script>
+</head>
+<body>
+<main class="portal-layout">
+  <section class="portal-brand">
+    <div class="brand-kicker"><img src="/static/sta-logo.svg" alt="STA">成都七中科学技术协会</div>
+    <div class="brand-word">ReST<span>A</span>gent</div>
+    <div class="brand-line"></div>
+    <h1>文稿与策划案审读工作台</h1>
+    <p>从零审到三审。让每一份文稿更好。</p>
+    <div class="brand-meta">STA / EDITORIAL &amp; CAMPAIGN REVIEW</div>
+  </section>
+  <section class="portal-card">
+    <div class="eyebrow">01 / SIGN IN</div>
+    <h2>登录工作台</h2>
+    <p class="muted">使用科协管理员分配的账号继续。</p>
+    <form id="loginForm">
+      <label for="username">用户名</label>
+      <input id="username" name="username" autocomplete="username" required maxlength="40" placeholder="请输入用户名">
+      <label for="password">密码</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128" placeholder="请输入密码">
+      <label class="check"><input id="remember" type="checkbox">记住登录状态</label>
+      <button type="submit" id="submit">进入 ReSTAgent <span>→</span></button>
+      <p id="error" role="alert" class="status"></p>
+    </form>
+    <p class="privacy">科协内部使用 · 稿件在服务器处理，启用 AI 时会提交必要文稿内容给所配置的模型服务。</p>
+  </section>
+</main>
+<footer>ReSTAgent v1.0 · Web Preview　© 2026 成都七中科学技术协会</footer>
+<script src="/static/login.js"></script>
+</body></html>
